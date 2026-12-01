@@ -47,15 +47,23 @@ const CONTENT = {
 
   /**
    * One card per project, in the order they should appear. OpenPuzzle slots in
-   * here as a second entry the moment its repository is public — a private one
+   * here as a third entry the moment its repository is public — a private one
    * would give visitors a 404.
    */
   cards: [
     {
+      title: "tern",
+      blurb: "A terminal coding agent that fits in a single binary.",
+      meta: "Go  ·  CLI  ·  DeepSeek, OpenRouter, any provider",
+      repo: "DeadLaurin/tern",
+      badge: "live",
+    },
+    {
       title: "primitive-desktop",
       blurb: "Rebuilds a photo out of circles, triangles and rectangles.",
       meta: "Go  ·  native macOS  ·  no dependencies",
-      badge: "building",
+      repo: "DeadLaurin/primitive-desktop",
+      badge: "public",
     },
   ],
 
@@ -339,31 +347,41 @@ function chips(theme, labels, key) {
   return svg(CHIP_CANVAS, h, parts.join(""));
 }
 
-/** A project card: title, one-line description, and a couple of facts. */
-function card(theme, { title, blurb, meta, badge }) {
+/**
+ * A project card: number, title, one-line description, and a couple of facts.
+ *
+ * The number and the repo slug are there so a row of these reads as a showcase
+ * rather than as three unrelated banners: the number counts up, and the slug
+ * says where the thing lives without needing the link underline to say it.
+ */
+function card(theme, { title, blurb, meta, repo, badge, index }) {
   const W = 980;
-  const H = 176;
+  const H = 188;
   const rand = rng(seedFrom("card" + title + theme.name));
 
   const parts = [
     `<path d="${smoothClosed(jitter(roundedRectPoints(3, 3, W - 6, H - 6, 18), rand, 1.7))}" fill="${theme.card}" stroke="${theme.faint}" stroke-width="2"/>`,
     // The tab on the left, so the card reads as a card and not a banner.
     `<path d="${smoothClosed(jitter(roundedRectPoints(3, 3, 10, H - 6, 5), rand, 1.2))}" fill="${theme.accent}"/>`,
-    `<text x="42" y="60" font-family="${FONT}" font-size="30" font-weight="700" fill="${theme.ink}" letter-spacing="-0.6">${esc(title)}</text>`,
-    `<text x="42" y="98" font-family="${FONT}" font-size="17" fill="${theme.soft}">${esc(blurb)}</text>`,
+    `<text x="42" y="50" font-family="${MONO}" font-size="13" letter-spacing="1.6" fill="${theme.accent}">${String(index).padStart(2, "0")}</text>`,
+    `<text x="42" y="90" font-family="${FONT}" font-size="32" font-weight="700" fill="${theme.ink}" letter-spacing="-0.7">${esc(title)}</text>`,
+    `<text x="42" y="126" font-family="${FONT}" font-size="17" fill="${theme.soft}">${esc(blurb)}</text>`,
+    `<text x="42" y="162" font-family="${MONO}" font-size="13.5" fill="${theme.soft}">${esc(meta)}</text>`,
   ];
 
   if (badge) {
     const bw = Math.round(badge.length * 8.5) + 26;
     parts.push(
-      `<path d="${smoothClosed(jitter(roundedRectPoints(W - bw - 34, 26, bw, 30, 9), rand, 1))}" stroke="${theme.soft}" stroke-width="1.6"/>`,
-      `<text x="${round(W - bw / 2 - 34)}" y="46" font-family="${FONT}" font-size="14" fill="${theme.soft}" text-anchor="middle">${esc(badge)}</text>`,
+      `<path d="${smoothClosed(jitter(roundedRectPoints(W - bw - 34, 28, bw, 30, 9), rand, 1))}" stroke="${theme.accent}" stroke-width="1.6"/>`,
+      `<text x="${round(W - bw / 2 - 34)}" y="48" font-family="${FONT}" font-size="14" fill="${theme.accent}" text-anchor="middle">${esc(badge)}</text>`,
     );
   }
 
-  parts.push(
-    `<text x="42" y="140" font-family="${MONO}" font-size="14" fill="${theme.soft}">${esc(meta)}</text>`,
-  );
+  if (repo) {
+    parts.push(
+      `<text x="${W - 42}" y="162" font-family="${MONO}" font-size="13.5" fill="${theme.soft}" text-anchor="end">${esc(repo)}</text>`,
+    );
+  }
 
   return svg(W, H, parts.join(""));
 }
@@ -387,7 +405,7 @@ for (const theme of [LIGHT, DARK]) {
   // Always numbered, even when there is only one, so adding a project is
   // purely additive and never renames a file the README already points at.
   CONTENT.cards.forEach((spec, i) => {
-    write(`card-${i + 1}-${suffix}.svg`, card(theme, spec));
+    write(`card-${i + 1}-${suffix}.svg`, card(theme, { ...spec, index: i + 1 }));
   });
   for (const [key, labels] of Object.entries(CONTENT.chipRows)) {
     write(`chips-${key}-${suffix}.svg`, chips(theme, labels, key));

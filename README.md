@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  Shell scripts for media encoding, native macOS apps in Go, and a browser jigsaw<br>
-  puzzle in TypeScript. Some of it lives here; more of it is private for now.
+  I build small, sharp tools and give them away.<br>
+  Two are public: a terminal coding agent, and a macOS app that redraws photos with geometry.
 </p>
 
 <p align="center">
@@ -17,25 +17,38 @@
   </picture>
 </p>
 
-<h3 align="center">Building</h3>
+<h3 align="center">Selected work</h3>
 
 <p align="center">
-  <a href="https://github.com/DeadLaurin/primitive-desktop">
+  <a href="https://github.com/DeadLaurin/tern">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg">
-      <img src="assets/card-1-light.svg" alt="primitive-desktop — rebuilds a photo out of circles, triangles and rectangles" width="980">
+      <img src="assets/card-1-light.svg" alt="tern — a terminal coding agent that fits in a single binary" width="980">
     </picture>
   </a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/DeadLaurin/primitive-desktop">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/card-2-dark.svg">
+      <img src="assets/card-2-light.svg" alt="primitive-desktop — rebuilds a photo out of circles, triangles and rectangles" width="980">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <sub>Everything else is private for now — self-hosted media, sharing and automation tools.</sub>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
     <img src="assets/divider-light.svg" alt="" width="980">
   </picture>
 </p>
 
-<h3 align="center">Tools</h3>
+<h3 align="center">Stack</h3>
 
 <p align="center">
   <picture>
@@ -52,32 +65,9 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
-    <img src="assets/divider-light.svg" alt="" width="980">
-  </picture>
-</p>
-
-<h3 align="center">By the numbers</h3>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=DeadLaurin&show_icons=true&include_all_commits=true&hide_border=true&bg_color=00000000&title_color=eae3d6&text_color=9d9488&icon_color=ff8a7a">
-    <img src="https://github-readme-stats.vercel.app/api?username=DeadLaurin&show_icons=true&include_all_commits=true&hide_border=true&bg_color=00000000&title_color=2b2622&text_color=6e675f&icon_color=c0392b" alt="GitHub stats" height="150">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=DeadLaurin&layout=compact&hide_border=true&bg_color=00000000&title_color=eae3d6&text_color=9d9488">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DeadLaurin&layout=compact&hide_border=true&bg_color=00000000&title_color=2b2622&text_color=6e675f" alt="Most used languages" height="150">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=DeadLaurin&hide_border=true&background=00000000&stroke=9d9488&ring=ff8a7a&fire=ff8a7a&currStreakNum=eae3d6&currStreakLabel=9d9488&sideNums=eae3d6&sideLabels=9d9488&dates=6e675f">
-    <img src="https://streak-stats.demolab.com/?user=DeadLaurin&hide_border=true&background=00000000&stroke=6e675f&ring=c0392b&fire=c0392b&currStreakNum=2b2622&currStreakLabel=6e675f&sideNums=2b2622&sideLabels=6e675f&dates=6e675f" alt="Commit streak" height="150">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/DeadLaurin?tab=repositories">All repositories →</a>
+  <a href="https://github.com/DeadLaurin?tab=repositories">All repositories</a>
+  &nbsp;·&nbsp;
+  <a href="https://tern.disgusting.work">tern</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/DeadLaurin/DeadLaurin/blob/main/scripts/make-art.mjs">This README is drawn by a script</a>
 </p>
